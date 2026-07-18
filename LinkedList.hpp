@@ -14,6 +14,7 @@ class Node {
 class LinkedList {
  private:
   Node* head;
+  void printReverseHelper(Node* node) const;
 
  public:
   LinkedList();
