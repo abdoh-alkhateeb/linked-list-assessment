@@ -27,6 +27,7 @@ class LinkedList {
 
   void printForward() const;  // head to tail, one per line
   void printReverse() const;  // tail to head, one per line. Must be recursive.
+  void printHelp(Node * p) const;
 };
 
 #endif
