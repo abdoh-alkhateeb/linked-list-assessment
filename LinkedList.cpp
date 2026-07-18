@@ -1,20 +1,35 @@
 #include "LinkedList.hpp"
 
 LinkedList::LinkedList() {
-  // TODO: initialize an empty list
+head = nullptr;
 }
 
 LinkedList::~LinkedList() {
-  // TODO: free every node
+while (head != nullptr){
+Node *p =  head;
+head = head -> next;
+delete p;
+
+}printForward
 }
 
 void LinkedList::insertFront(int val) {
-  // TODO: new node becomes the head
+Node *p = new Node(val); 
+p -> next= head;
+head = p;
 }
 
 void LinkedList::insertBack(int val) {
-  // TODO: new node becomes the tail
+Node *q = head;
+while ( q->next != nullptr){
+q=q->next; 
 }
+Node *p = new Node(val);
+p -> next = nullptr;  
+q -> next = p ;
+}
+
+
 
 int LinkedList::sum() const {
   // TODO: return the sum of all elements
@@ -26,11 +41,27 @@ bool LinkedList::contains(int val) const {
   return false;
 }
 
+void forwardPrintHelper(Node *p){
+if (p == nullptr) return;
+std::cout << p->data<< std::endl;
+forwardPrintHelper(p->next);
+}
 // Hint: use a private recursive helper, e.g., printReverseHelper(Node* node)
 void LinkedList::printReverse() const {
-  // TODO: print elements from tail to head, one per line
+ 
+ // TODO: print elements from tail to head, one per line
+void reversePrintHelper(Node *p){
+if (p == nullptr) return;
+reversePrintHelper(p->next);
+std::cout << p->data<< std::endl;
 }
 
 void LinkedList::printForward() const {
-  // TODO: print elements from head to tail, one per line
+forwardPrintHelper(head);
 }
+ 
+}
+ 
+
+
+
